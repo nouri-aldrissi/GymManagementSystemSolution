@@ -7,17 +7,18 @@ using GymManagementDAL.Entities;
 
 namespace GymManagementDAL.Repositories.Interfaces
 {
-    internal interface IHealthRecordRepository
+    public interface IGenericRepository <TEntity> where TEntity : BaseEntity , new()
     {
         // Get All
-        IEnumerable<HealthRecord> GetAll();
+        IEnumerable<TEntity> GetAll(Func<TEntity , bool>? condition = null );
         // Get By Id
-        HealthRecord? GetById(int id);
+        TEntity? GetById(int id);
         // Add
-        int Add(HealthRecord healthRecord);
+        void Add(TEntity entity);
         // Update
-        int Update(HealthRecord healthRecord);
+        void Update(TEntity entity);
         // Delete
-        int Delete(int id);
+        void Delete(TEntity entity);
+
     }
 }
