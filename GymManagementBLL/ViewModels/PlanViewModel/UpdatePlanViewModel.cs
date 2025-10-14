@@ -12,7 +12,7 @@ namespace GymManagementBLL.ViewModels.PlanViewModel
         [Required(ErrorMessage = "PlanName is required")]
         [StringLength(50, ErrorMessage = "PlanName must be less 50 Characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "PlanName can only contain letters and spaces")]
-        public string PlanName { get; set; } = null!;
+        public string Name { get; set; } = null!;
         [Required(ErrorMessage = "Description is required")]
         [StringLength(50, MinimumLength = 5, ErrorMessage = "Name must be Between 5 and 50 Characters")]
         public string Description { get; set; } = null!;
