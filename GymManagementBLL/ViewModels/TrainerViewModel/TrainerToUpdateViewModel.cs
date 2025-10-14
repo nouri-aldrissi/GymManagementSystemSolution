@@ -10,7 +10,9 @@ namespace GymManagementBLL.ViewModels.TrainerViewModel
 {
     internal class TrainerToUpdateViewModel
     {
-      
+
+       public string Name { get; set; } = null!;
+
         [Required(ErrorMessage = "Email is required")]
         [DataType(DataType.EmailAddress)]
         [EmailAddress(ErrorMessage = "Invalid Email Address")]

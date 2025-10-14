@@ -29,7 +29,7 @@ namespace GymManagementBLL.Service.Classes
                 Id = p.Id,
                 Name = p.Name,
                 Description = p.Description,
-                DurationInDays = p.DurationInDays,
+                DurationDays = p.DurationDays,
                 Price = p.Price,
                 IsActive = p.IsActive
             }).ToList();
@@ -45,7 +45,7 @@ namespace GymManagementBLL.Service.Classes
                 Id = plan.Id,
                 Name = plan.Name,
                 Description = plan.Description,
-                DurationInDays = plan.DurationInDays,
+                DurationDays = plan.DurationDays,
                 Price = plan.Price,
                 IsActive = plan.IsActive
             };
@@ -60,7 +60,7 @@ namespace GymManagementBLL.Service.Classes
             {
                 PlanName = plan.Name,
                 Description = plan.Description,
-                DurationInDays = plan.DurationInDays,
+                DurationDays = plan.DurationDays,
                 Price = plan.Price
             };
 
@@ -76,7 +76,7 @@ namespace GymManagementBLL.Service.Classes
                 if (plan is null || HasActiveMembersShips(planId)) return false;
                 plan.Name = planToUpdate.PlanName;
                 plan.Description = planToUpdate.Description;
-                plan.DurationInDays = planToUpdate.DurationInDays;
+                plan.DurationDays = planToUpdate.DurationDays;
                 plan.Price = planToUpdate.Price;
                 plan.UpdatedAt = DateTime.Now;
                 PlanRepo.Update(plan);
@@ -113,6 +113,7 @@ namespace GymManagementBLL.Service.Classes
                 .Any();
 
         }
+
         #endregion
     }
 }

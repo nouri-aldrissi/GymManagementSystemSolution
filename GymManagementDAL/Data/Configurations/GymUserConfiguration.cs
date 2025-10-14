@@ -41,10 +41,10 @@ namespace GymManagementDAL.Data.Configurations
 
             builder.OwnsOne(X => X.Address, AddressBuilder =>
             {
-                AddressBuilder.Property(X => X.State)
+                AddressBuilder.Property(X => X.Street)
                               .HasColumnType("varchar")
                               .HasMaxLength(30)
-                              .HasColumnName("State");
+                              .HasColumnName("Street");
 
                 AddressBuilder.Property(X => X.City)
                                 .HasColumnName("City")

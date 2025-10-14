@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,10 +11,13 @@ namespace GymManagementBLL.Service.Interfaces
     {
         IEnumerable<TrainerViewModel> GetAllTrainers();
         bool CreateTrainer(CreateTrainerViewModel createTrainer);
-        TrainerViewModel? GetTrainerDetails(int trainerId);
-        TrainerToUpdateViewModel? GetTrainerToUpdate(int trainerId);
+
         bool UpdateTrainerDetails(int trainerId, TrainerToUpdateViewModel trainerToUpdate);
+        TrainerToUpdateViewModel? GetTrainerToUpdate(int trainerId);
         bool RemoveTrainer(int trainerId);
+        TrainerViewModel? GetTrainerDetails(int trainerId);
+          
+     
 
 
     }

@@ -26,12 +26,13 @@ namespace GymManagementDAL.Entities
         #region Session - Trainer
 
         public int TrainerId { get; set; }
-        public Trainer Trainer { get; set; } = null!;
+        public Trainer SessionsTrainer { get; set; } = null!;
         #endregion
 
         #region Session - MemberSession
         public ICollection<MemberSession> SessionMembers { get; set; } = null!;
         #endregion
+
         #endregion
     }
 }

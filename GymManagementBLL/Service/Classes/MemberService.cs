@@ -37,7 +37,7 @@ namespace GymManagementBLL.Service.Classes
                 Address = new Address
                 {
                     BuidingNumber = createMember.BuildingNumber,
-                    State = createMember.Street,
+                    Street = createMember.Street,
                     City = createMember.City
                 },
                 HealthRecord = new HealthRecord
@@ -110,7 +110,7 @@ namespace GymManagementBLL.Service.Classes
                 Phone = member.Phone,
                 Gender = member.Gender.ToString(),
                 DateOfBirth = member.DateOfBirth,
-                Address = $"{member.Address.BuidingNumber}, {member.Address.State}, {member.Address.City}",
+                Address = $"{member.Address.BuidingNumber}, {member.Address.Street}, {member.Address.City}",
             };
             var Activemembership = _UnitOfWork.GetRepository<MemberShip>()
                 .GetAll(x => x.MemberId == memberId && x.Status == "Active").FirstOrDefault();
@@ -150,7 +150,7 @@ namespace GymManagementBLL.Service.Classes
                 Email = member.Email,
                 Phone = member.Phone,
                 BuildingNumber = member.Address.BuidingNumber,
-                Street = member.Address.State,
+                Street = member.Address.Street,
                 City = member.Address.City
             };
             return MemberToUpdateViewModel;
@@ -197,7 +197,7 @@ namespace GymManagementBLL.Service.Classes
                 member.Email = memberToUpdate.Email;
                 member.Phone = memberToUpdate.Phone;
                 member.Address.BuidingNumber = memberToUpdate.BuildingNumber;
-                member.Address.State = memberToUpdate.Street;
+                member.Address.Street = memberToUpdate.Street;
                 member.Address.City = memberToUpdate.City;
                 member.UpdatedAt = DateTime.Now;
                 MemberRepo.Update(member);

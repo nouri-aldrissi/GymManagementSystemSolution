@@ -12,14 +12,12 @@ namespace GymManagementBLL.ViewModels.TrainerViewModel
     internal class CreateTrainerViewModel
     {
         [Required(ErrorMessage = "Name is required")]
-        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be Between 2 and 50 Characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
         public string Name { get; set; } = null!;
 
         [Required(ErrorMessage = "Email is required")]
         [DataType(DataType.EmailAddress)]
         [EmailAddress(ErrorMessage = "Invalid Email Address")]
-        [StringLength(100, MinimumLength = 5, ErrorMessage = "Name must be Between 5 and 100 Characters")]
         public string Email { get; set; } = null!;
 
         [Required(ErrorMessage = "Phone is required")]
@@ -39,14 +37,15 @@ namespace GymManagementBLL.ViewModels.TrainerViewModel
         [Range(1, 1000, ErrorMessage = "Building Number must be between 1 and 1000")]
         public int BuildingNumber { get; set; }
 
-        [Required(ErrorMessage = "Street is required")]
-        [StringLength(30, MinimumLength = 2, ErrorMessage = "Street must be Between 2 and 30 Characters")]
-        public string Street { get; set; } = null!;
-
         [Required(ErrorMessage = "City is required")]
         [StringLength(30, MinimumLength = 2, ErrorMessage = "City must be Between 2 and 30 Characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = null!;
+
+        [Required(ErrorMessage = "Street is required")]
+        [StringLength(30, MinimumLength = 2, ErrorMessage = "Street must be Between 2 and 30 Characters")]
+        public string Street { get; set; } = null!;
+
         public Specialties Specialties { get; set; } 
     }
 }

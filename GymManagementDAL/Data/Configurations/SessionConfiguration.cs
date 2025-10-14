@@ -23,7 +23,7 @@ namespace GymManagementDAL.Data.Configurations
                 .WithMany(X => X.Sessions)
                 .HasForeignKey(X => X.CategoryId) ;
 
-            builder.HasOne(X => X.Trainer)
+            builder.HasOne(X => X.SessionsTrainer)
                 .WithMany(X => X.SessionTrainer)
                 .HasForeignKey(X => X.TrainerId);
         }

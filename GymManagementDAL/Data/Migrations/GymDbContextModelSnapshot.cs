@@ -196,7 +196,7 @@ namespace GymManagementDAL.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("varchar");
 
-                    b.Property<int>("DurationInDays")
+                    b.Property<int>("DurationDays")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
@@ -218,7 +218,7 @@ namespace GymManagementDAL.Data.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("PlanDurationInDaysCheck", "DurationInDays BETWEEN 1 AND 365");
+                            t.HasCheckConstraint("PlanDurationDaysCheck", "DurationDays BETWEEN 1 AND 365");
                         });
                 });
 
@@ -418,7 +418,7 @@ namespace GymManagementDAL.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymManagementDAL.Entities.Trainer", "Trainer")
+                    b.HasOne("GymManagementDAL.Entities.Trainer", "SessionsTrainer")
                         .WithMany("SessionTrainer")
                         .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -426,7 +426,7 @@ namespace GymManagementDAL.Data.Migrations
 
                     b.Navigation("Category");
 
-                    b.Navigation("Trainer");
+                    b.Navigation("SessionsTrainer");
                 });
 
             modelBuilder.Entity("GymManagementDAL.Entities.Trainer", b =>
