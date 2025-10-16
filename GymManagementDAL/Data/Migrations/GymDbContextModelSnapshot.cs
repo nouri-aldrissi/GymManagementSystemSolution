@@ -354,11 +354,11 @@ namespace GymManagementDAL.Data.Migrations
                                 .HasColumnType("varchar")
                                 .HasColumnName("City");
 
-                            b1.Property<string>("State")
+                            b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName("State");
+                                .HasColumnName("Street");
 
                             b1.HasKey("MemberId");
 
@@ -446,11 +446,11 @@ namespace GymManagementDAL.Data.Migrations
                                 .HasColumnType("varchar")
                                 .HasColumnName("City");
 
-                            b1.Property<string>("State")
+                            b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName("State");
+                                .HasColumnName("Street");
 
                             b1.HasKey("TrainerId");
 

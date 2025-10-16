@@ -1,4 +1,6 @@
 using GymManagementBLL;
+using GymManagementBLL.Service.Classes;
+using GymManagementBLL.Service.Interfaces;
 using GymManagementDAL.Data.Contexts;
 using GymManagementDAL.Data.DataSeed;
 using GymManagementDAL.Entities;
@@ -28,6 +30,7 @@ namespace GymManagementPL
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(X => X.AddProfile(new MappingProfile()));
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();  
             var app = builder.Build();
 
             #region DataSeed - Run Migration If Not Applied
@@ -58,6 +61,12 @@ namespace GymManagementPL
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            app.MapControllerRoute(
+                name: "Trainers",
+                pattern: "Caoch/{action}",
+                defaults: new { controller = "Trainer" }
+                );
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
