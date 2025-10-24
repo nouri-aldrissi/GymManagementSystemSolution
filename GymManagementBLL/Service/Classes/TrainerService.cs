@@ -4,9 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
+using AutoMapper.Execution;
 using GymManagementBLL.Service.Interfaces;
+using GymManagementBLL.ViewModels.MemberViewModel;
 using GymManagementBLL.ViewModels.SessionViewModels;
-using GymManagementBLL.ViewModels.TrainerViewModel;
+using GymManagementBLL.ViewModels.TrainerViewModels;
 using GymManagementDAL.Entities;
 using GymManagementDAL.Repositories.Classes;
 using GymManagementDAL.Repositories.Interfaces;
@@ -14,7 +16,7 @@ using static System.Collections.Specialized.BitVector32;
 
 namespace GymManagementBLL.Service.Classes
 {
-    internal class TrainerService : ITrainerService
+    public class TrainerService : ITrainerService
     {
         public readonly IUnitOfWork _UnitOfWork;
         private readonly IMapper _mapper;
@@ -31,21 +33,7 @@ namespace GymManagementBLL.Service.Classes
             {
                 if (IsEmailExists(createTrainer.Email) || IsPhoneExists(createTrainer.Phone)) return false;
 
-                //var trainer = new Trainer()
-                //{
-                //    Name = createTrainer.Name,
-                //    Email = createTrainer.Email,
-                //    Phone = createTrainer.Phone,
-                //    Specialties = createTrainer.Specialties,
-                //    DateOfBirth = createTrainer.DateOfBirth,
-                //    CreatedAt = DateTime.Now,
-                //    Address = new Address
-                //    {
-                //        BuidingNumber = createTrainer.BuildingNumber,
-                //        State = createTrainer.Street,
-                //        City = createTrainer.City
-                //    },
-                //};
+                
 
                 var MappedTrainer = _mapper.Map<Trainer>(createTrainer);
                 MappedTrainer.CreatedAt = DateTime.Now;
@@ -61,79 +49,62 @@ namespace GymManagementBLL.Service.Classes
 
         public IEnumerable<TrainerViewModel> GetAllTrainers()
         {
-          var trainers = _UnitOfWork.GetRepository<Trainer>().GetAll();
+            var trainers = _UnitOfWork.GetRepository<Trainer>().GetAll();
             if (trainers == null || !trainers.Any()) return [];
 
-            //return trainers.Select(trainer => new TrainerViewModel()
-            //{
-            //    Id = trainer.Id,
-            //    Name = trainer.Name,
-            //    Email = trainer.Email,
-            //    Phone = trainer.Phone,
-            //    Specialties = trainer.Specialties.ToString(),
-            //});
+            
 
-            var mappedTrainers = _mapper.Map<IEnumerable<Trainer>,IEnumerable<TrainerViewModel>>(trainers);
+            var mappedTrainers = _mapper.Map<IEnumerable<Trainer>, IEnumerable<TrainerViewModel>>(trainers);
 
             return mappedTrainers;
 
 
         }
-     
+
         public TrainerViewModel? GetTrainerDetails(int trainerId)
         {
             var trainer = _UnitOfWork.GetRepository<Trainer>().GetById(trainerId);
             if (trainer == null) return null;
-            //return new TrainerViewModel()
-            //{
-            //    Id = trainer.Id,
-            //    Name = trainer.Name,
-            //    Email = trainer.Email,
-            //    Phone = trainer.Phone,
-            //    DateOfBirth = trainer.DateOfBirth.ToShortDateString(),
-            //    Address = $"{trainer.Address.BuidingNumber}, {trainer.Address.City}, {trainer.Address.Street}"
-            //};
-
-            var mappedTrainer = _mapper.Map<Trainer,TrainerViewModel>(trainer);
+           
+            var mappedTrainer = _mapper.Map<Trainer, TrainerViewModel>(trainer);
             return mappedTrainer;
 
         }
 
         public TrainerToUpdateViewModel? GetTrainerToUpdate(int trainerId)
         {
-           var trainer = _UnitOfWork.GetRepository<Trainer>().GetById(trainerId);
-            if (trainer == null) return null;
-            //return new TrainerToUpdateViewModel()
-            //{
-            //    Name = trainer.Name,
-            //    Email = trainer.Email,
-            //    Phone = trainer.Phone,
-            //    BuildingNumber = trainer.Address.BuidingNumber,
-            //    Street = trainer.Address.Street,
-            //    City = trainer.Address.City,
-            //    Specialties = trainer.Specialties
-            //};
-            var MappTrainer = _mapper.Map<TrainerToUpdateViewModel>(trainer);
-            return MappTrainer;
-        }
-        public bool UpdateTrainerDetails(int trainerId, TrainerToUpdateViewModel trainerToUpdate)
-        {
             try
             {
-                if (IsEmailExists(trainerToUpdate.Email) || IsPhoneExists(trainerToUpdate.Phone)) return false;
+                var trainer = _UnitOfWork.GetRepository<Trainer>().GetById(trainerId);
+                if (trainer == null) return null;
+
+                return  _mapper.Map<TrainerToUpdateViewModel>(trainer);
+            }
+            catch
+            {
+                return null;
+            }
+           
+        }
+        public bool UpdateTrainerDetails(int trainerId, TrainerToUpdateViewModel updatedTrainer)
+        {
+
+            try
+            {
+            
+                var EmailExit = _UnitOfWork.GetRepository<Trainer>()
+                   .GetAll(X => X.Email == updatedTrainer.Email && X.Id != trainerId).Any();
+
+                var PhoneExit = _UnitOfWork.GetRepository<Trainer>()
+                    .GetAll(X => X.Phone == updatedTrainer.Phone && X.Id != trainerId).Any();
+
+                if (EmailExit || PhoneExit) return false;
+
                 var trainerRepo = _UnitOfWork.GetRepository<Trainer>();
                 var trainer = trainerRepo.GetById(trainerId);
-
                 if (trainer == null) return false;
-
-                //trainer.Email = trainerToUpdate.Email;
-                //trainer.Phone = trainerToUpdate.Phone;
-                //trainer.Address.BuidingNumber = trainerToUpdate.BuildingNumber;
-                //trainer.Address.Street = trainerToUpdate.Street;
-                //trainer.Address.City = trainerToUpdate.City;
-                //trainer.Specialties = trainerToUpdate.Specialties;
-                //trainer.CreatedAt = DateTime.Now;
-                _mapper.Map(trainer, trainerToUpdate);
+              
+                _mapper.Map(trainer, updatedTrainer);
                 trainer!.UpdatedAt = DateTime.Now;
                 trainerRepo.Update(trainer);
                 return _UnitOfWork.SaveChanges() > 0;
@@ -157,14 +128,14 @@ namespace GymManagementBLL.Service.Classes
                 return _UnitOfWork.SaveChanges() > 0;
 
             }
-            catch 
-            { 
+            catch
+            {
                 return false;
             }
 
         }
 
-       
+
 
         #region Helper Methods
         private bool IsEmailExists(string email)
@@ -176,6 +147,9 @@ namespace GymManagementBLL.Service.Classes
         {
             return _UnitOfWork.GetRepository<Trainer>().GetAll(X => X.Phone == phone).Any();
         }
+
+
+
         #endregion
     }
 }

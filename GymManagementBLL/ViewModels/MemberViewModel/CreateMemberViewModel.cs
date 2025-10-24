@@ -8,7 +8,7 @@ using GymManagementDAL.Entities.Enums;
 
 namespace GymManagementBLL.ViewModels.MemberViewModel
 {
-    internal class CreateMemberViewModel
+    public class CreateMemberViewModel
     {
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be Between 2 and 50 Characters")]
@@ -47,8 +47,10 @@ namespace GymManagementBLL.ViewModels.MemberViewModel
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = null!;
 
+        
 
-        public HealthRecordViewModel healthRecordViewModel { get; set; } = null!;
+
+        public HealthRecordViewModel healthRecordViewModel { get; set; } = new HealthRecordViewModel();
 
 
     }

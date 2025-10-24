@@ -8,7 +8,7 @@ using GymManagementBLL.ViewModels.PlanViewModel;
 
 namespace GymManagementBLL.Service.Interfaces
 {
-    internal interface IPlanService
+    public interface IPlanService
     {
         IEnumerable<PlanViewModel> GetAllPlans();
         PlanViewModel? GetPlanDetails(int planId);

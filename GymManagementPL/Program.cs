@@ -7,6 +7,7 @@ using GymManagementDAL.Entities;
 using GymManagementDAL.Repositories.Classes;
 using GymManagementDAL.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace GymManagementPL
 {
@@ -30,7 +31,13 @@ namespace GymManagementPL
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(X => X.AddProfile(new MappingProfile()));
+         
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();  
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IPlanService, PlanService>();    
+            builder.Services.AddScoped<ISessionService, SessionService>();
+
             var app = builder.Build();
 
             #region DataSeed - Run Migration If Not Applied
@@ -62,11 +69,11 @@ namespace GymManagementPL
 
             app.MapStaticAssets();
 
-            app.MapControllerRoute(
-                name: "Trainers",
-                pattern: "Caoch/{action}",
-                defaults: new { controller = "Trainer" }
-                );
+            //app.MapControllerRoute(
+            //    name: "Trainers",
+            //    pattern: "Caoch/{action}",
+            //    defaults: new { controller = "Trainer" }
+            //    );
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

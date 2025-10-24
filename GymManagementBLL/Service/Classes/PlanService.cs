@@ -12,7 +12,7 @@ using GymManagementDAL.Repositories.Interfaces;
 
 namespace GymManagementBLL.Service.Classes
 {
-    internal class PlanService : IPlanService
+    public class PlanService : IPlanService
     {
         public IUnitOfWork _unitOfWork { get; }
         public IMapper _Mapper { get; }
@@ -63,17 +63,9 @@ namespace GymManagementBLL.Service.Classes
         public UpdatePlanViewModel? GetPlanToUpdate(int planId)
         {
             var plan = _unitOfWork.GetRepository<Plan>().GetById(planId);
-            if (plan is null || plan.IsActive == false || HasActiveMembersShips(planId)) return null;
+            if (plan == null || plan.IsActive == false || HasActiveMemberShips(planId)   ) return null;
          
-            //return new UpdatePlanViewModel
-            //{
-            //    Name = plan.Name,
-            //    Description = plan.Description,
-            //    DurationDays = plan.DurationDays,
-            //    Price = plan.Price
-            //};
-
-            var MappedPlans = _Mapper.Map<UpdatePlanViewModel>(plan);
+            var MappedPlans = _Mapper.Map<Plan,UpdatePlanViewModel>(plan);
             return MappedPlans;
 
 
@@ -85,18 +77,17 @@ namespace GymManagementBLL.Service.Classes
             {
                 var PlanRepo = _unitOfWork.GetRepository<Plan>();
                 var plan = PlanRepo.GetById(planId);
-                if (plan is null || HasActiveMembersShips(planId)) return false;
-                //plan.Name = planToUpdate.Name;
-                //plan.Description = planToUpdate.Description;
-                //plan.DurationDays = planToUpdate.DurationDays;
-                //plan.Price = planToUpdate.Price;
-                _Mapper.Map(plan,planToUpdate);
+                if (plan == null || HasActiveMemberShips(planId)) return false;
+
+                _Mapper.Map(planToUpdate,plan);
                 plan.UpdatedAt = DateTime.Now;
                 PlanRepo.Update(plan);
                 return _unitOfWork.SaveChanges() > 0;
             }
             catch
-            { return false; }
+            { 
+                return false;
+            }
         }
 
         public bool ToggleStatus(int planId)
@@ -104,7 +95,7 @@ namespace GymManagementBLL.Service.Classes
             var PlanRepo = _unitOfWork.GetRepository<Plan>();
             var plan = PlanRepo.GetById(planId);
 
-            if (plan is null || HasActiveMembersShips(planId)) return false;
+            if (plan is null || HasActiveMemberShips(planId)) return false;
 
             plan.IsActive = plan.IsActive == true ? false : true;
             try
@@ -119,15 +110,12 @@ namespace GymManagementBLL.Service.Classes
         }
 
 
-        #region Helper Met
-        private bool HasActiveMembersShips(int planId)
+        #region Helper Methods
+        private bool HasActiveMemberShips(int PlanId)
         {
-           return _unitOfWork.GetRepository<MemberShip>()
-                .GetAll(m => m.PlanId == planId && m.Status == "Active")
-                .Any();
-
+            return _unitOfWork.GetRepository<MemberShip>()
+                .GetAll(X => X.PlanId == PlanId && X.Status == "Active").Any();
         }
-
         #endregion
     }
 }

@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using GymManagementBLL.ViewModels.SessionViewModel;
 using GymManagementBLL.ViewModels.SessionViewModels;
 
 namespace GymManagementBLL.Service.Interfaces
 {
-    internal interface ISessionService
+    public interface ISessionService
     {
         IEnumerable<SessionViewModel> GetAllSessions();
         
@@ -16,5 +17,8 @@ namespace GymManagementBLL.Service.Interfaces
         UpdateSessionViewModel? GetSessionForUpdate(int sessionId);
         bool UpdateSession(UpdateSessionViewModel updateSession , int sessionId);
         bool RemoveSession(int sessionId);
+
+        IEnumerable<TrainerSelectViewModel> GetAllTrainersForDropDown();
+        IEnumerable<CategorySelectViewModel> GetAllCategoryForDropDown();
     }
 }

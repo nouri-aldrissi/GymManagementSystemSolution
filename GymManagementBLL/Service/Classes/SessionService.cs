@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
 using GymManagementBLL.Service.Interfaces;
+using GymManagementBLL.ViewModels.SessionViewModel;
 using GymManagementBLL.ViewModels.SessionViewModels;
 using GymManagementDAL.Entities;
 using GymManagementDAL.Repositories.Classes;
@@ -12,7 +13,7 @@ using GymManagementDAL.Repositories.Interfaces;
 
 namespace GymManagementBLL.Service.Classes
 {
-    internal class SessionService : ISessionService
+    public class SessionService : ISessionService
     {
         public readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -141,6 +142,19 @@ namespace GymManagementBLL.Service.Classes
 
 
         }
+        public IEnumerable<TrainerSelectViewModel> GetAllTrainersForDropDown()
+        {
+            var trainers = _unitOfWork.GetRepository<Trainer>().GetAll();
+            return _mapper.Map<IEnumerable<TrainerSelectViewModel>>(trainers);
+        }
+
+        public IEnumerable<CategorySelectViewModel> GetAllCategoryForDropDown()
+        {
+            var categories = _unitOfWork.GetRepository<Category>().GetAll();
+            return _mapper.Map<IEnumerable<CategorySelectViewModel>>(categories);
+        }
+
+
         #region Helpers
         public bool IsTrainerExists(int trainerId)
         {
@@ -154,6 +168,8 @@ namespace GymManagementBLL.Service.Classes
         {
             return startDate < endDate && startDate > DateTime.Now ;
         }
+
+
         public bool IsSessionAvailableForUpdateing(Session session)
         {
             if(session is null) return false;
@@ -186,6 +202,8 @@ namespace GymManagementBLL.Service.Classes
 
 
         }
+
+       
         #endregion
     }
 }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymManagementBLL.ViewModels.MemberViewModel
 {
-    internal class HealthRecordViewModel
+    public class HealthRecordViewModel
     {
         [Required(ErrorMessage = "Height is required")]
         [Range(0.1, 300, ErrorMessage = "Height must be between 0.1 cm and 300 cm")]
@@ -22,7 +22,6 @@ namespace GymManagementBLL.ViewModels.MemberViewModel
 
         [StringLength(500, ErrorMessage = "Note cannot exceed 500 characters")]
         [DataType(DataType.MultilineText)]
-        [Required(ErrorMessage = "Note is required")]
         public string? Note { get; set; }
     }
 }
