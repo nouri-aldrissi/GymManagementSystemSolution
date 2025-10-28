@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
+using GymManagementBLL.Service.AttachmentService;
 using GymManagementBLL.Service.Interfaces;
 using GymManagementBLL.ViewModels.MemberViewModel;
 using GymManagementBLL.ViewModels.SessionViewModels;
@@ -17,11 +18,14 @@ namespace GymManagementBLL.Service.Classes
     {
         public readonly IUnitOfWork _UnitOfWork;
         private readonly IMapper _mapper;
+        private readonly IAttachmentService _attachmentService;
 
-        public MemberService(IUnitOfWork unitOfWork, IMapper mapper)
+        public MemberService(IUnitOfWork unitOfWork, IMapper mapper , IAttachmentService attachmentService)
         {
             _UnitOfWork = unitOfWork;
             _mapper = mapper;
+            _attachmentService = attachmentService;
+
         }
 
         public bool CreateMember(CreateMemberViewModel createMember)
@@ -31,9 +35,22 @@ namespace GymManagementBLL.Service.Classes
             {
                 if (IsEmailExists(createMember.Email) || IsPhoneExists(createMember.Phone)) return false;
 
+                var PhotoName = _attachmentService.Upload("Members", createMember.PhotoFile);
+                if(string.IsNullOrEmpty(PhotoName)) return false;
+
+
                 var MappedMember = _mapper.Map<CreateMemberViewModel, Member>(createMember);
+                MappedMember.Photo = PhotoName;
+
                 _UnitOfWork.GetRepository<Member>().Add(MappedMember);
-                return _UnitOfWork.SaveChanges() > 0;
+
+                var IsCreated = _UnitOfWork.SaveChanges() > 0;
+
+                if(!IsCreated)
+                {
+                    _attachmentService.Delete(PhotoName, "Members");
+                }
+                return IsCreated;
             }
             catch 
             { 
@@ -131,7 +148,10 @@ namespace GymManagementBLL.Service.Classes
 
                  MemberRepo.Delete(member);
 
-                return _UnitOfWork.SaveChanges() > 0;
+                var IsDeleted = _UnitOfWork.SaveChanges() > 0;
+                if (IsDeleted)
+                    _attachmentService.Delete(member.Photo, "Members");
+                return IsDeleted;
 
             }
             catch { return false; }

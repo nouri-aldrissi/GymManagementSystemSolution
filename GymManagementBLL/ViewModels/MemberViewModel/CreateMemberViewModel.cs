@@ -5,11 +5,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using GymManagementDAL.Entities.Enums;
+using Microsoft.AspNetCore.Http;
 
 namespace GymManagementBLL.ViewModels.MemberViewModel
 {
     public class CreateMemberViewModel
     {
+        [Required(ErrorMessage = "Photo is required")]
+        [Display(Name = "Profile Photo")]
+        public IFormFile PhotoFile { get; set; } = null!;
+
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be Between 2 and 50 Characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
@@ -46,9 +51,6 @@ namespace GymManagementBLL.ViewModels.MemberViewModel
         [StringLength(30, MinimumLength = 2, ErrorMessage = "City must be Between 2 and 30 Characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = null!;
-
-        
-
 
         public HealthRecordViewModel healthRecordViewModel { get; set; } = new HealthRecordViewModel();
 

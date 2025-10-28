@@ -1,6 +1,9 @@
 ﻿
 @model IEnumerable<MemberViewModel>
 
+    @{
+       ViewData["Title"] = "Member";
+    }
 
     <div class="container">
 
@@ -61,13 +64,13 @@
                                         <span class="avatar">
                                                @if(string.IsNullOrEmpty(member.Photo))
                                                 {
-                                                    <img src="~/images/User.jpg" alt="Default Avatar" class="rounded-circle"
+                                                    <img src="~/images/users.png" alt="Default Avatar" class="rounded-circle"
                                                          style="width: 40px; height: 40px;" />
                                                 }
 												else
                                                 {
-                                              
-                                                   <img src="~/images/@member.Photo alt="Default Avatar" class="rounded-circle"
+
+                                                 <img src="~/images/Members/@member.Photo" alt="Default Avatar" class="rounded-circle"
                                                     style="width: 40px; height: 40px;" />
                                                } 
                                                

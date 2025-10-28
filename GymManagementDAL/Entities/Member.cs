@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace GymManagementDAL.Entities
 {
-    public class Member : GymUser
+    public class Member : GymUser 
     {
-       // JoinDate = CreatedAt from BaseEntity
+        // JoinDate = CreatedAt from BaseEntity
 
-        public string? Photo { get; set; }
+        public string Photo { get; set; } = null!;
 
         #region Relationships
 
@@ -25,6 +25,7 @@ namespace GymManagementDAL.Entities
 
         public ICollection<MemberShip> MemberShips { get; set; } = null!;
         #endregion
+
         #region Member - MemberSession
         public ICollection<MemberSession> MemberSessions { get; set; } = null!;
         #endregion

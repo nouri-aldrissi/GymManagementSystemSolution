@@ -1,9 +1,11 @@
 ﻿using GymManagementBLL.Service.Interfaces;
 using GymManagementBLL.ViewModels.MemberViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementPL.Controllers
 {
+    [Authorize(Roles = "SuperAdimn")]
     public class MemberController : Controller
     {
         public IMemberService _memberService { get; }
